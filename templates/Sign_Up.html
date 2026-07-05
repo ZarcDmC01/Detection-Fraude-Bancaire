@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Créer un compte</h2>
+
+    <div class="card p-4 shadow-sm">
+        <form method="POST" action="{{ url_for('Sign_Up') }}">
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Votre pseudo" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Votre email" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Votre mot de passe" required>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary btn-block mt-3">S'inscrire</button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

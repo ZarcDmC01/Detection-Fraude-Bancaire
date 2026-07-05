@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- ======================== HTML ======================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil - Classification</title>
+
+    <!-- ======================== HTML ======================== -->
+    <!-- Bulma CSS externe -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+    <!-- ======================== HTML (CSS perso) ======================== -->
+    <!-- Lien vers ton fichier CSS perso -->
+    <link rel="stylesheet" href="static/css/style1.css">
+</head>
+
+<body>
+  
+    <!-- ======================== JINJA ======================== -->
+    {% extends "base.html" %}
+    {% block content %}
+
+    <!-- ======================== HTML ======================== -->
+    <div class="column is-6 is-offset-3">
+        <h1 class="has-text-centered">Bienvenue sur la page d'accueil</h1>
+
+        <!-- Formulaire de sélection du modèle -->
+        <form method="POST" class="box">
+            <div class="field">
+                <label for="Model-select" class="label">Choisissez un modèle :</label>
+                <div class="control">
+                    <div class="select is-fullwidth is-large">
+                        <select name="Model" id="Model-select">
+                            <option value="">--Choisissez votre modèle--</option>
+                            <option value="RandomForest">RandomForest</option>
+                            <option value="DATAVIZ">DATAVIZ</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="control">
+                    <button type="submit" class="button is-block is-info is-large is-fullwidth">
+                        Valider
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- ======================== JINJA ======================== -->
+        {% if model == "RandomForest" %}
+        <p>Vous avez sélectionné Random Forest</p>
+        <p>DATAVIZ</p>
+
+        <div class="has-text-centered">
+            <img src="https://miro.medium.com/v2/resize:fit:1400/0*Ga2SY3cwKnkCRCTZ.jpg" alt="Graphique" width="400">
+        </div>
+
+        {% if accuracy is not none %}
+        <p><strong>Accuracy :</strong> {{ accuracy|round(4) }}</p>
+        {% endif %}
+
+        {% if conf_matrix is not none %}
+        <h4>Confusion Matrix</h4>
+        <table class="table is-bordered is-striped is-fullwidth">
+            {% for row in conf_matrix %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% if report is not none %}
+        <h4>Classification Report</h4>
+        <table class="table is-bordered is-striped is-fullwidth">
+            <tr>
+                <th>Classe</th>
+                <th>Précision</th>
+                <th>Recall</th>
+                <th>F1-score</th>
+            </tr>
+            {% for label, metrics in report.items() %}
+                {% if label not in ['accuracy', 'macro avg', 'weighted avg'] %}
+                <tr>
+                    <td>{{ label }}</td>
+                    <td>{{ metrics.precision|round(3) }}</td>
+                    <td>{{ metrics.recall|round(3) }}</td>
+                    <td>{{ metrics['f1-score']|round(3) }}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% if prediction is not none %}
+        <h3>Résultat de la prédiction</h3>
+        <p><strong>Prédiction :</strong> {{ prediction }}</p>
+        {% endif %}
+
+                <button class="button is-block is-info is-large is-fullwidth"
+            onclick="window.location.href='Resultats_RANDOM_FOREST'">
+            Resultats
+        </button>
+
+        <button class="button is-block is-info is-large is-fullwidth"
+            onclick="window.location.href='Analyse_RANDOM_FOREST'">
+            Analyse
+        </button>
+        {% endif %}
+
+        <!-- ======================== JINJA ======================== -->
+        {% if model == "DATAVIZ" %}
+        <p>Vous avez sélectionné DATAVIZ</p>
+        <h2>DATAVIZ</h2>
+
+        <div class="has-text-centered">
+            <img src="https://www.kdnuggets.com/wp-content/uploads/arya_implementing_adaboost_scikitlearn_1.png" alt="Graphique" width="400">
+        </div>
+
+        <button class="button is-block is-info is-large is-fullwidth"
+            onclick="window.location.href='Page_acceuille'">
+            Login
+        </button>
+        {% endif %}
+
+
+    {% endblock %}
+</body>
+</html>

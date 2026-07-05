@@ -1,0 +1,98 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- ======================== HTML ======================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil - Classification</title>
+
+    <!-- ======================== HTML ======================== -->
+    <!-- Bulma CSS externe -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+    <!-- ======================== HTML (CSS perso) ======================== -->
+    <!-- Lien vers ton fichier CSS perso -->
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <!-- {% extends "base.html" %} -->
+{% block content %}
+<div class="container mt-5" style="color: #ffffff; font-family: 'Segoe UI', sans-serif;">
+    <h2 class="title is-2 has-text-white mb-5">🏇 Classification Cheval de Course</h2>
+
+    {% if prediction is not none %}
+    <div class="box" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 2rem;">
+        <h3 class="title is-4 has-text-info mb-4">Résultat de l'analyse</h3>
+        
+        <div class="columns is-vcentered">
+            <div class="column is-one-third">
+                <div class="notification {{ 'is-danger' if prediction == 1 else 'is-success' }} has-text-centered shadow">
+                    <p class="is-size-4">
+                        <strong>{{ 'FRAUDE DÉTECTÉE' if prediction == 1 else 'TRANSACTION NORMALE' }}</strong>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="column">
+                <p class="is-size-5">
+                    <strong>Probabilité de fraude :</strong> 
+                    <span class="{{ 'has-text-danger' if probability > 0.5 else 'has-text-success' }}" style="font-weight: bold;">
+                        {{ (probability * 100) | round(2) }} %
+                    </span>
+                </p>
+                <progress class="progress {{ 'is-danger' if probability > 0.5 else 'is-success' }} mt-2" value="{{ probability * 100 }}" max="100">
+                    {{ (probability * 100) | round(0) }}%
+                </progress>
+            </div>
+        </div>
+
+        <hr style="opacity: 0.1;">
+
+        <h4 class="title is-5 has-text-grey-light mb-4">Détails de l'acquisition (Individuel)</h4>
+        <div class="table-container">
+            <table class="table is-bordered is-narrow custom-dark-table">
+                <thead>
+                    <tr style="background-color: rgba(50, 115, 220, 0.2);">
+                        <th style="color: #3273dc;">Paramètre</th>
+                        <th style="color: #3273dc;">Valeur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, value in data_dict.items() %}
+                    <tr>
+                        <td class="has-text-weight-bold">{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="notification is-info is-light">
+        <p>En attente de l'analyse du modèle pour cet enregistrement...</p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Correction pour garder ton style sombre intact */
+    .custom-dark-table {
+        background-color: transparent !important;
+        color: #ffffff !important;
+        width: 100%;
+        max-width: 400px;
+    }
+    .custom-dark-table td, .custom-dark-table th {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+    .shadow {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+</style>
+</body>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Connexion</h2>
+
+    <div class="card p-4 shadow-sm">
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Votre email" autofocus required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Votre mot de passe" required>
+            </div>
+
+            <!-- Checkbox "Se souvenir de moi" -->
+            <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="remember_me" name="remember_me">
+                <label class="form-check-label" for="remember_me">Se souvenir de moi</label>
+            </div>
+
+            <!-- Bouton login -->
+            <button type="submit" class="btn btn-primary btn-block mt-3">Login</button>
+
+        </form>
+
+        <!-- Lien Sign Up -->
+        <div class="text-center mt-3">
+            <p>Vous n'avez pas de compte ?</p>
+            <a href="{{ url_for('Sign_Up') }}" class="btn btn-outline-primary btn-block">Sign Up</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

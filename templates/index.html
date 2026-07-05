@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+
+    <!-- Titre principal -->
+    <h1 class="display-4 font-weight-bold mb-3">💳 Fraud Detector AI</h1>
+    <p class="lead mb-4">Détectez automatiquement les transactions frauduleuses grâce à notre modèle d’intelligence artificielle.</p>
+
+    <!-- Boutons Login / Sign Up -->
+    <div class="d-flex justify-content-center mb-5">
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg mr-3">Connexion</a>
+        <a href="{{ url_for('Sign_Up') }}" class="btn btn-outline-primary btn-lg">S'inscrire</a>
+    </div>
+
+    <!-- Section Présentation / Features -->
+    <div class="row text-left">
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h3 class="font-weight-bold">Analyse en temps réel</h3>
+                <p>Notre IA analyse vos transactions instantanément pour identifier les anomalies et fraudes potentielles.</p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h3 class="font-weight-bold">Modèle Random Forest</h3>
+                <p>Le modèle de classification supervisé Random Forest a été entraîné sur des données réelles pour garantir une précision maximale.</p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h3 class="font-weight-bold">Sécurité et confidentialité</h3>
+                <p>Toutes les données des utilisateurs sont protégées et stockées de manière sécurisée dans notre base SQLite.</p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h3 class="font-weight-bold">Interface intuitive</h3>
+                <p>Un design simple et moderne pour accéder facilement aux dashboards, modèles IA et résultats.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

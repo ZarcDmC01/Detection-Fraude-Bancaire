@@ -1,0 +1,35 @@
+# Environnements Python
+Classification/
+JR_Class/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Datasets (trop volumineux)
+data/
+
+# Modèles ML (binaires lourds, régénérables)
+modeleXGboost/
+mon_champion/
+model_fraude_ultime/
+model_fraude_ultime.zip
+cheval_de_course/
+cheval_de_course.zip
+*.pkl
+*.joblib
+
+# Bases de données
+*.db
+*.sqlite
+
+# Archives
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace

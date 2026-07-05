@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Page d'accueil</h2>
+
+<form method="POST">
+  <label for="Model-select">Choisir un modèle :</label>
+  <select name="Model" id="Model-select">
+    <option value="">--Choisissez votre modèle--</option>
+    <option value="RandomForest" {% if model=="RandomForest" %}selected{% endif %}>RandomForest</option>
+    <option value="XGboost" {% if model=="XGboost" %}selected{% endif %}>XGboost</option>
+    <option value="DATAVIZ" {% if model=="DATAVIZ" %}selected{% endif %}>DATAVIZ</option>
+    <option value="KNN" {% if model=="KNN" %}selected{% endif %}>KNN</option>
+  </select>
+  <button type="submit">Valider</button>
+</form>
+
+{% if model %}
+  <h3>Modèle sélectionné : {{ model }}</h3>
+
+  {% if accuracy is not none %}
+    <p><strong>Accuracy :</strong> {{ accuracy|round(4) }}</p>
+  {% endif %}
+
+  {% if conf_matrix is not none %}
+    <h4>Confusion Matrix</h4>
+    <table border="1" style="border-collapse: collapse;">
+      {% for row in conf_matrix %}
+        <tr>
+          {% for value in row %}
+            <td style="padding: 5px;">{{ value }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  {% if report is not none %}
+    <h4>Classification Report</h4>
+    <table border="1" style="border-collapse: collapse;">
+      <tr>
+        <th>Classe</th>
+        <th>Précision</th>
+        <th>Recall</th>
+        <th>F1-score</th>
+      </tr>
+      {% for label, metrics in report.items() %}
+        {% if label not in ['accuracy', 'macro avg', 'weighted avg'] %}
+          <tr>
+            <td>{{ label }}</td>
+            <td>{{ metrics.precision|round(3) }}</td>
+            <td>{{ metrics.recall|round(3) }}</td>
+            <td>{{ metrics['f1-score']|round(3) }}</td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endif %}
+
+<hr>
+
+<h3>Transactions</h3>
+{% if Fraude %}
+  <table border="1" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr>
+        {% for col in Fraude[0].keys() %}
+          <th style="padding: 5px; background-color: #f2f2f2;">{{ col }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in Fraude %}
+        <tr>
+          {% for value in row.values() %}
+            <td style="padding: 5px;">{{ value }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucune transaction disponible.</p>
+{% endif %}
+
+{% endblock %}

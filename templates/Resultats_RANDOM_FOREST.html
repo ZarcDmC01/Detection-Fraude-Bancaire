@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- ======================== HTML ======================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil - Classification</title>
+
+    <!-- ======================== HTML ======================== -->
+    <!-- Bulma CSS externe -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+    <!-- ======================== HTML (CSS perso) ======================== -->
+    <!-- Lien vers ton fichier CSS perso -->
+    <link rel="stylesheet" href="static/css/style1.css">
+</head>
+<body>
+    <!-- {% extends "base.html" %} -->
+    {% block content %}
+
+    <h2 class="mb-4">🪙 Coin Flip Detector</h2>
+
+    <form action="/Resultats_RANDOM_FOREST" method="POST" class="mb-4">
+        <h4><strong>Veuiller entrer le nombre de Transactions et leur nature à tester</strong></h4>
+        <div class="row"> 
+            <div class="col">
+                <label>Transactions non Fraude à tester</label>
+                <input type="number" name="n" class="form-control" value="10" min="0">
+            </div>
+            <div class="col">
+                <label>Transactions frauduleuses à tester</label>
+                <input type="number" name="m" class="form-control" value="10" min="0">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Lancer la prédiction</button>
+    </form>
+
+        {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="alert alert-warning">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+
+
+    {% if request.method == 'POST' and n is not none and m is not none %}
+
+    <!-- ✅ BARRE DES ONGLETS -->
+    <ul class="nav nav-tabs" id="tabsResultats" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#stats">📈 Statistiques</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#donnees">📊 Données</button>
+        </li>
+
+    </ul>
+
+    <!-- ✅ CONTENU DES ONGLETS -->
+    <div class="tab-content mt-3">
+
+        <div class="tab-pane fade" id="donnees">
+            <p><strong>Transactions normales :</strong> {{ n }}</p>
+            <p><strong>Transactions frauduleuses injectées :</strong> {{ m }}</p>
+            <div class="table-responsive">
+                {{ input_data | safe }}
+            </div>
+        </div>
+
+        <div class="tab-pane fade show active" id="stats">
+            <h4>{{ Alerte }}</h4>
+            <ul class="list-group w-50">
+                <li class="list-group-item list-group-item-success">True Positive : {{ True_positive }}</li>
+                <li class="list-group-item list-group-item-secondary">True Negative : {{ True_negative }}</li>
+                <li class="list-group-item list-group-item-danger">False Positive : {{ False_positive }}</li>
+                <li class="list-group-item list-group-item-warning">False Negative : {{ False_negative }}</li>
+            </ul>
+        </div>
+
+
+<!-- <div class="tab-content mt-3">
+    <div class="tab-pane fade" id="metrics">
+        <h4>Metrics du modèle</h4>
+        {% if accuracy is not none %}
+        <p><strong>Accuracy :</strong> {{ accuracy|round(4) }}</p>
+        {% endif %}
+
+        {% if conf_matrix is not none %}
+        <h5>Matrice de Confusion</h5>
+        <table class="table is-bordered is-striped is-fullwidth">
+            {% for row in conf_matrix %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% if report is not none %}
+        <h5>Rapport de Classification</h5>
+        <pre>{{ report }}</pre>
+        {% endif %}
+    </div>
+</div> -->
+
+
+    </div>
+
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+</script>
+
+    {% endblock %}
+</body>
+
+
+

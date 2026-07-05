@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- ✅ Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- ✅ CSS perso -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>{% block title %}Classification{% endblock %}</title>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR BOOTSTRAP -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand font-weight-bold" href="{{ url_for('index') }}">
+        💳 Fraud Detector AI
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+
+            {% if session.get('user_id') %}
+                <!-- Visible quand connecté -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('ultimate') }}">Ultimate</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('Resultats_RANDOM_FOREST') }}">Coin Flip</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger" href="{{ url_for('logout') }}">Logout</a>
+                </li>
+
+            {% else %}
+                <!-- Visible quand NON connecté -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('Sign_Up') }}">Sign Up</a>
+                </li>
+            {% endif %}
+
+        </ul>
+    </div>
+</nav>
+
+<!-- ✅ CONTENU DES PAGES -->
+<div class="container mt-5">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ✅ Bootstrap JS (important pour menu mobile) -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

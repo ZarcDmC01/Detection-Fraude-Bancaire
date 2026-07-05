@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Détection de Fraude</title>
+<style>
+        body { font-family: Arial, sans-serif; margin: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 400px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 4px; font-weight: bold; text-align: center; }
+        .fraude { background-color: #f8d7da; color: #721c24; }
+        .sain { background-color: #d4edda; color: #155724; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Vérificateur de Fraude</h2>
+<form method="POST">
+<label>Heure (Step)</label>
+<input type="number" name="step" required placeholder="Ex: 1">
+<label>Montant</label>
+<input type="number" step="0.01" name="amount" required placeholder="Ex: 50000.00">
+<label>Solde Initial Origine</label>
+<input type="number" step="0.01" name="oldbalanceOrg" required placeholder="Ex: 150000.00">
+<label>Type de Transaction</label>
+<select name="type">
+<option value="type_2">Type 2 (Transfert)</option>
+<option value="type_3">Type 3 (Cash Out)</option>
+</select>
+<button type="submit">Analyser la transaction</button>
+</form>
+ 
+        {% if prediction_text %}
+<div class="result {{ 'fraude' if '⚠️' in prediction_text else 'sain' }}">
+                {{ prediction_text }}
+</div>
+        {% endif %}
+</div>
+</body>
+</html>
